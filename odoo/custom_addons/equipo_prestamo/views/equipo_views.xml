@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="equipo_prestamos_equipo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.equipo.view.list</field>
+        <field name="model">equipo.prestamos.equipo</field>
+        <field name="arch" type="xml">
+            <list string="Equipos"
+                  decoration-success="estado == 'disponible'"
+                  decoration-muted="estado == 'prestado'"
+                  decoration-warning="estado == 'mantenimiento'">
+                <field name="codigo"/>
+                <field name="name"/>
+                <field name="marca"/>
+                <field name="categoria"/>
+                <field name="estado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="equipo_prestamos_equipo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.equipo.view.form</field>
+        <field name="model">equipo.prestamos.equipo</field>
+        <field name="arch" type="xml">
+            <form string="Equipo">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Laptop Dell Latitude 5440"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo" placeholder="EQ-0001"/>
+                            <field name="marca"/>
+                        </group>
+                        <group>
+                            <field name="categoria"/>
+                            <field name="estado"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_prestamos_equipo" model="ir.actions.act_window">
+        <field name="name">Equipos</field>
+        <field name="res_model">equipo.prestamos.equipo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer equipo para empezar a gestionar préstamos.
+            </p>
+            <p>
+                Un equipo es cualquier objeto prestable: una laptop,
+                un proyector, una cámara.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④a Menú raíz -->
+    <menuitem id="menu_equipo_prestamos_root"
+              name="Préstamos de Equipos"
+              groups="base.group_user"
+              sequence="10"/>
+
+    <!-- ④b Menú hoja -->
+    <menuitem id="menu_equipo_prestamos_equipo"
+              name="Equipos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_equipo"
+              sequence="10"/>
+
+</odoo>
