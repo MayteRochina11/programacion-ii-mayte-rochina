@@ -6,3 +6,4 @@ class chofer(models.Model):
 
     name = fields.Char(string='Nombre del chofer', required=True)
     licencia= fields.Char(string='Licensia de conducir', required=True)
+    telefono = fields.Char(string='Teléfono')

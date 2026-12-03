@@ -24,6 +24,10 @@ Long description of module's purpose
         'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
+        'views/taxi_views.xml',
+        'views/pasajero_views.xml',
+        'views/chofer_views.xml',
+        
     ],
     # only loaded in demonstration mode
     'demo': [

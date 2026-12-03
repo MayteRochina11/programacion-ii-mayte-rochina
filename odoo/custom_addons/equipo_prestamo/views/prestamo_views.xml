@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="equipo_prestamos_prestamo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.prestamo.view.list</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <list string="Préstamos"
+                  decoration-danger="estado == 'atrasado'"
+                  decoration-muted="estado == 'devuelto'">
+                <field name="equipo_id"/>
+                <field name="solicitante_id"/>
+                <field name="fecha_prestamo"/>
+                <field name="fecha_devolucion_esperada"/>
+                <field name="fecha_devolucion_real" optional="hide"/>
+                <field name="estado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipo_prestamos_prestamo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.prestamo.view.form</field>
+        <field name="model">equipo.prestamos.prestamo</field>
+        <field name="arch" type="xml">
+            <form string="Préstamo">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="equipo_id"/>
+                            <field name="solicitante_id"/>
+                            <field name="estado"/>
+                        </group>
+                        <group>
+                            <field name="fecha_prestamo"/>
+                            <field name="fecha_devolucion_esperada"/>
+                            <field name="fecha_devolucion_real"
+                                   invisible="estado != 'devuelto'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_equipo_prestamos_prestamo" model="ir.actions.act_window">
+        <field name="name">Préstamos</field>
+        <field name="res_model">equipo.prestamos.prestamo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Todavía no hay préstamos registrados.
+            </p>
+            <p>
+                Un prestamo permite el uso de un equipo a un usuario 
+                por un tiempo determinado. 
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_equipo_prestamos_prestamo"
+              name="Préstamos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_prestamo"
+              sequence="20"/>
+
+</odoo>
