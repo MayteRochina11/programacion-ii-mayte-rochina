@@ -1,3 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_taxis_app_chofer,taxis_app.chofer,model_taxis_app_chofer,base.group_user,1,1,1,1
+access_taxis_app_pasajero,taxis_app.pasajero,model_taxis_app_pasajero,base.group_user,1,1,1,1
+access_taxis_app_taxi,taxis_app.taxi,model_taxis_app_taxi,base.group_user,1,1,1,1
+
 

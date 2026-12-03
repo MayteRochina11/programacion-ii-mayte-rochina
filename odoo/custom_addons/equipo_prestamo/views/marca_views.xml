@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="equipo_prestamos_marca_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.marca.view.list</field>
+        <field name="model">equipo.prestamos.marca</field>
+        <field name="arch" type="xml">
+            <list string="Marcas">
+                <field name="codigo"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="equipo_prestamos_marca_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.marca.view.form</field>
+        <field name="model">equipo.prestamos.marca</field>
+        <field name="arch" type="xml">
+            <form string="Marca">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Dell, HP, Sony..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo" placeholder="MRC-01"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="descripcion" placeholder="Detalles o notas sobre la marca..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_prestamos_marca" model="ir.actions.act_window">
+        <field name="name">Marcas</field>
+        <field name="res_model">equipo.prestamos.marca</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera marca de equipos.
+            </p>
+            <p>
+                Registra los fabricantes o marcas para clasificar tus equipos disponibles.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_equipo_prestamos_marca"
+          name="Marcas"
+          parent="menu_equipo_prestamos_root"
+          action="action_equipo_prestamos_marca"
+          sequence="20"/>
+</odoo>

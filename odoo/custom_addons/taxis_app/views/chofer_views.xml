@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="taxis_app_chofer" model="ir.ui.view">
+        <field name="name">taxis_app.chofer</field>
+        <field name="model">taxis_app.chofer</field>
+        <field name="arch" type="xml">
+            <list string="Chofer">
+                <field name="name"/>
+                <field name="licencia"/>
+                <field name="telefono"/>
+            </list>
+        </field>
+    </record>
+    <record id="taxis_app_chofer_form" model="ir.ui.view">
+        <field name="name">taxis_app.chofer.form</field>
+        <field name="model">taxis_app.chofer</field>
+        <field name="arch" type="xml">
+            <form string="Chofer">      
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="licencia"/>
+                        <field name="telefono"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_taxis_app_chofer" model="ir.actions.act_window">
+        <field name="name">Choferes</field>
+        <field name="res_model">taxis_app.chofer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_taxis_app_chofer"
+              name="Choferes"
+              parent="menu_taxis_app_root"
+              action="action_taxis_app_chofer"
+              sequence="10"/>   
+</odoo>
+                

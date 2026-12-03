@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="taxis_app_taxi" model="ir.ui.view">
+        <field name="name">taxis_app.taxi</field>
+        <field name="model">taxis_app.taxi</field>
+        <field name="arch" type="xml">
+            <list string="Taxi">
+                <field name="placa"/>
+                <field name="color"/>
+                <field name="nombre_chofer"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="taxis_app_taxi_form" model="ir.ui.view">
+        <field name="name">taxis_app.taxi.form</field>
+        <field name="model">taxis_app.taxi</field>
+        <field name="arch" type="xml">
+            <form string="Taxi">        
+                <sheet>
+                    <group>
+                        <field name="placa"/>
+                        <field name="color"/>
+                        <field name="nombre_chofer"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_taxis_app_taxi" model="ir.actions.act_window">
+        <field name="name">Taxis</field>
+        <field name="res_model">taxis_app.taxi</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_taxis_app_root"
+          name="Gestión de Taxis"
+          groups="base.group_user"
+          sequence="10"/>
+
+    <menuitem id="menu_taxis_app_taxi"
+              name="Taxis"
+              parent="menu_taxis_app_root"      
+              action="action_taxis_app_taxi"
+              sequence="30"/>
+</odoo>
