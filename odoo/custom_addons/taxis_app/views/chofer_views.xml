@@ -22,6 +22,16 @@
                         <field name="licencia"/>
                         <field name="telefono"/>
                     </group>
+                    <notebook>
+                        <page string="Taxis">
+                            <field name="taxi_ids">
+                                <list editable="bottom">
+                                    <field name="placa"/>
+                                    <field name="color"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

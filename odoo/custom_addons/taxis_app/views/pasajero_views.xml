@@ -19,6 +19,7 @@
                     <group>
                         <field name="nombre"/>
                         <field name="telefono"/>
+                        <field name="taxi_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
             </form>
