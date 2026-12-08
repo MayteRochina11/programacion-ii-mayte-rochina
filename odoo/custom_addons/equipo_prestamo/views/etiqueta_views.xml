@@ -6,6 +6,7 @@
         <field name="arch" type="xml">
             <list string="Etiquetas">
                 <field name="name"/>
+                <field name="codigo"/>
             </list>
         </field>
     </record>
@@ -21,6 +22,10 @@
                         <h1>
                             <field name="name" placeholder="Ej. Urgente, Importante, Nuevo..."/>
                         </h1>
+                        <label for="codigo"/>
+                        <field name="codigo" placeholder="Código de la etiqueta"/>
+                        <label for="descripcion"/>
+                        <field name="descripcion" placeholder="Descripción de la etiqueta"/>
                     </div>
                 </sheet>
             </form>
