@@ -119,4 +119,25 @@ def dominio_equipos(self, categoria= None, solo_disponibles=False):
     if solo_disponibles:
         filtro.append(('estado', '=', 'disponible'))
     return env['equipo.prestamos.equipo'].search(filtro) 
-  
+
+
+Etiqueta=env['equipo.prestamos.etiqueta']
+>>> Etiqueta.create([{'name':'Equipo de oficina','codigo':'eq011', 'descripcion':'Equipos e oficina'}, {'name': 'Mesas de oficina', 'codigo': 'mesas', 'descripcion': 'mesas para la ute'}])
+#para mandar los cambios a la base de datos
+env.cr.commit()
+# UPDATE POR GRUPO
+Equipo.search([('categoria', '=', 'otro')]).write({'estado': 'mantenimiento'})
+True
+# UPDATE
+etiqueta.write({'name': 'mesas de oficina updated'})
+
+# muestra los datos
+Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo', 'categoria'])
+
+Equipo.create({'name':'Monitor SAMSUNG', 'categoria':'otro' , 'codigo':'mon021', 'prestamo_ids': [Command.create({'solicitante_id':1, 'fecha_prestamo': '2026-12-01'}), Command.create({'solicitante_id':2, 'fecha_prestamo': '2026-12-12'}), ] })
+
+env['equipo.prestamos.equipo']._read_group(
+    domain=[],
+    groupby=['estado'],
+    aggregates=['id:count'],
+)

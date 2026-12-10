@@ -20,3 +20,8 @@ class Equipo(models.Model):
         ('prestado', 'Prestado'),
         ('mantenimiento', 'En mantenimiento'),
     ], string='Estado', default='disponible')
+    prestamo_ids = fields.One2many(
+        comodel_name='equipo.prestamos.prestamo',  # Cambia esto si tu modelo de préstamos se llama distinto
+        inverse_name='equipo_id',                  # Cambia esto si el Many2one en préstamos tiene otro nombre
+        string='Préstamos'
+    )
