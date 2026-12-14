@@ -7,6 +7,9 @@
             <list string="Pasajero">
                 <field name="nombre"/>
                 <field name="telefono"/>
+                <field name="sexo"/>
+
+
             </list>
         </field>
     </record>
@@ -19,6 +22,8 @@
                     <group>
                         <field name="nombre"/>
                         <field name="telefono"/>
+                        <field name="sexo"/>
+                        <field name="edad"/>
                         <field name="taxi_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>
