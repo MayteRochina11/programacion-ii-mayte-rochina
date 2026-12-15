@@ -14,3 +14,9 @@ cd ~/odoo19-dev
 source venv/bin/activate
 
 python odoo/odoo-bin shell --config=odoo-dev.conf  -d odoo19_dev --stop-after-init
+
+
+python odoo/odoo-bin shell --config=odoo-dev.conf  -d odoo19_dev --stop-after-init < /home/mayte/programacion-ii-mayte-rochina/odoo/custom_addons/equipo_prestamo/scripts/1_contar_equipos.py
+
+exec(open('/home/mayte/programacion-ii-mayte-rochina/odoo/custom_addons/equipo_prestamo/scripts/1_listar_equipos.py').read())
+exec(open('ruta/archivo.py').read())

@@ -137,7 +137,14 @@ Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo', 'categori
 Equipo.create({'name':'Monitor SAMSUNG', 'categoria':'otro' , 'codigo':'mon021', 'prestamo_ids': [Command.create({'solicitante_id':1, 'fecha_prestamo': '2026-12-01'}), Command.create({'solicitante_id':2, 'fecha_prestamo': '2026-12-12'}), ] })
 
 env['equipo.prestamos.equipo']._read_group(
-    domain=[],
+    domain=[('estado', '=', 'devuelto')],
     groupby=['estado'],
     aggregates=['id:count'],
 )
+
+contador=env['equipo.prestamos.equipo']._read_group(
+    domain=[('estado', '=', 'devuelto')],
+    groupby=['estado', 'fecha_prestamo:month'],
+    aggregates=['id:count'],
+)
+ Prestamos._read_group(domain=[],groupby=[],aggregates=['dias_atraso:sum'])
