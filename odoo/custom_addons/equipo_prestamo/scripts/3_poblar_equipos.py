@@ -19,4 +19,4 @@ for equipo in EQUIPOS:
 
 env.cr.commit()
 total_equipos = Equipo.search_count([])
-print(f'Se crearon {creados} equipos y ahora hay {total_equipos} equipos registrados')
+print(f'Se crearon {creados} equipos y ahora hay {total_equipos} equipos registrados')"""  """

@@ -147,4 +147,4 @@ contador=env['equipo.prestamos.equipo']._read_group(
     groupby=['estado', 'fecha_prestamo:month'],
     aggregates=['id:count'],
 )
- Prestamos._read_group(domain=[],groupby=[],aggregates=['dias_atraso:sum'])
+Prestamos._read_group(domain=[],groupby=[],aggregates=['dias_atraso:sum'])
