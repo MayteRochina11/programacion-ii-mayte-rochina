@@ -25,6 +25,7 @@ Long description of module's purpose
         'views/views.xml',
         'views/templates.xml',
         'views/taxi_views.xml',
+        'views/linea_views.xml',
         'views/pasajero_views.xml',
         'views/chofer_views.xml',
         
