@@ -8,6 +8,7 @@
                 <field name="placa"/>
                 <field name="color"/>
                 <field name="nombre_chofer"/>
+                <field name="linea_id"/>
             </list>
         </field>
     </record>
@@ -22,6 +23,7 @@
                         <field name="placa"/>
                         <field name="color"/>
                         <field name="nombre_chofer"/>
+                        <field name="linea_id"/>
                         <field name="pasajero_ids" widget="many2many_tags"/>
                     </group>
                 </sheet>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="taxis_app_linea" model="ir.ui.view">
+        <field name="name">taxis_app.linea</field>
+        <field name="model">taxis_app.linea</field>
+        <field name="arch" type="xml">
+            <list string="Línea">
+                <field name="name"/>
+                <field name="zona"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="taxis_app_linea_form" model="ir.ui.view">
+        <field name="name">taxis_app.linea.form</field>
+        <field name="model">taxis_app.linea</field>
+        <field name="arch" type="xml">
+            <form string="Línea">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="zona"/>
+                        <field name="descripcion"/>
+                    </group>
+                    <notebook>
+                        <page string="Taxis">
+                            <field name="taxi_ids" readonly="1">
+                                <list>
+                                    <field name="placa"/>
+                                    <field name="color"/>
+                                    <field name="nombre_chofer"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_taxis_app_linea" model="ir.actions.act_window">
+        <field name="name">Líneas</field>
+        <field name="res_model">taxis_app.linea</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_taxis_app_linea"
+              name="Líneas"
+              parent="menu_taxis_app_root"
+              action="action_taxis_app_linea"
+              sequence="40"/>
+</odoo>
